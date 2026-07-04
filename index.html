@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petolife - Interactive Academy & Blog Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- SCREEN 1: DASHBOARD -->
+        <div class="app-screen active" id="screen-home">
+            <header>
+                <div class="header-left"><i class="fa-solid fa-bars"></i><img src="Petolife LOGO.png" alt="Petolife LOGO.png" class="logo-img"></div>
+                <div class="header-right"><i class="fa-solid fa-magnifying-glass"></i><i class="fa-regular fa-bell"></i></div>
+            </header>
+            <main class="main-content">
+                <div class="search-container"><div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i><input type="text" placeholder="Search articles, topics..."></div></div>
+                <section class="hero-banner">
+                    <div class="hero-text"><h2>Become a<br>Better Pet Parent</h2><p>Learn. Care. Earn Badges.</p><button class="hero-btn" id="homeStartBtn">Start Learning <i class="fa-solid fa-arrow-right"></i></button></div>
+                    <img src="download.jpg" alt="Happy Pet" class="hero-avatar">
+                </section>
+                <h3 class="section-title" id="pillarsSectionTitle">Explore Pillars of Pet Parenting</h3>
+                <div class="pillars-grid">
+                    <div class="pillar-card" onclick="openPillar('health')"><div class="icon-box bg-medical"><i class="fa-solid fa-square-plus"></i></div><span>Health & Care</span></div>
+                    <div class="pillar-card" onclick="openPillar('training')"><div class="icon-box bg-training"><i class="fa-solid fa-graduation-cap"></i></div><span>Training</span></div>
+                    <div class="pillar-card" onclick="openPillar('enrichment')"><div class="icon-box bg-mind"><i class="fa-solid fa-brain"></i></div><span>Enrichment</span></div>
+                    <div class="pillar-card" onclick="openPillar('daily')"><div class="icon-box bg-daily"><i class="fa-solid fa-calendar-check"></i></div><span>Daily Life</span></div>
+                    <div class="pillar-card" onclick="openPillar('socialization')"><div class="icon-box bg-social"><i class="fa-solid fa-users"></i></div><span>Socialization</span></div>
+                    <div class="pillar-card" onclick="openPillar('stories')"><div class="icon-box bg-stories"><i class="fa-solid fa-book-open"></i></div><span>Stories</span></div>
+                    <div class="pillar-card"><div class="icon-box bg-badges"><i class="fa-solid fa-trophy"></i></div><span>Challenges</span></div>
+                </div>
+            </main>
+            <footer class="bottom-nav">
+                <div class="nav-tab active" data-target="home" onclick="goToNav(this)"><i class="fa-solid fa-house"></i>Home</div>
+                <div class="nav-tab" data-target="progress" onclick="goToNav(this)"><i class="fa-solid fa-chart-simple"></i>Progress</div>
+                <div class="nav-tab" data-target="bookmarks" onclick="goToNav(this)"><i class="fa-regular fa-bookmark"></i>Bookmarks</div>
+                <div class="nav-tab" data-target="profile" onclick="goToNav(this)"><i class="fa-regular fa-user"></i>Profile</div>
+            </footer>
+        </div>
+
+        <!-- SCREEN: PROGRESS -->
+        <div class="app-screen" id="screen-progress">
+            <header>
+                <div class="header-left"><span>Your Progress</span></div>
+            </header>
+            <main class="main-content">
+                <div class="progress-stat-grid">
+                    <div class="progress-stat-card"><span>12</span><label>Articles Read</label></div>
+                    <div class="progress-stat-card"><span>4</span><label>Badges Earned</label></div>
+                    <div class="progress-stat-card"><span>6</span><label>Day Streak</label></div>
+                </div>
+                <div class="placeholder-wrap">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <h4>Keep going!</h4>
+                    <p>Read more articles and complete key takeaways to level up and unlock new badges.</p>
+                </div>
+            </main>
+            <footer class="bottom-nav">
+                <div class="nav-tab" data-target="home" onclick="goToNav(this)"><i class="fa-solid fa-house"></i>Home</div>
+                <div class="nav-tab active" data-target="progress" onclick="goToNav(this)"><i class="fa-solid fa-chart-simple"></i>Progress</div>
+                <div class="nav-tab" data-target="bookmarks" onclick="goToNav(this)"><i class="fa-regular fa-bookmark"></i>Bookmarks</div>
+                <div class="nav-tab" data-target="profile" onclick="goToNav(this)"><i class="fa-regular fa-user"></i>Profile</div>
+            </footer>
+        </div>
+
+        <!-- SCREEN: BOOKMARKS -->
+        <div class="app-screen" id="screen-bookmarks">
+            <header>
+                <div class="header-left"><span>Bookmarks</span></div>
+            </header>
+            <main class="main-content">
+                <div class="placeholder-wrap">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <h4>No bookmarks yet</h4>
+                    <p>Tap the bookmark icon on any article to save it here for quick access later.</p>
+                </div>
+            </main>
+            <footer class="bottom-nav">
+                <div class="nav-tab" data-target="home" onclick="goToNav(this)"><i class="fa-solid fa-house"></i>Home</div>
+                <div class="nav-tab" data-target="progress" onclick="goToNav(this)"><i class="fa-solid fa-chart-simple"></i>Progress</div>
+                <div class="nav-tab active" data-target="bookmarks" onclick="goToNav(this)"><i class="fa-regular fa-bookmark"></i>Bookmarks</div>
+                <div class="nav-tab" data-target="profile" onclick="goToNav(this)"><i class="fa-regular fa-user"></i>Profile</div>
+            </footer>
+        </div>
+
+        <!-- SCREEN: PROFILE -->
+        <div class="app-screen" id="screen-profile">
+            <header>
+                <div class="header-left"><span>Profile</span></div>
+            </header>
+            <main class="main-content">
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100" alt="Profile">
+                    <div><h5>Alex Carter</h5><p>Member since 2024</p></div>
+                </div>
+                <div class="settings-list">
+                    <div class="s-item"><span><i class="fa-solid fa-paw left-i"></i>My Pets</span><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="s-item"><span><i class="fa-solid fa-bell left-i"></i>Notifications</span><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="s-item"><span><i class="fa-solid fa-shield left-i"></i>Privacy & Security</span><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="s-item"><span><i class="fa-solid fa-circle-question left-i"></i>Help & Support</span><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+            </main>
+            <footer class="bottom-nav">
+                <div class="nav-tab" data-target="home" onclick="goToNav(this)"><i class="fa-solid fa-house"></i>Home</div>
+                <div class="nav-tab" data-target="progress" onclick="goToNav(this)"><i class="fa-solid fa-chart-simple"></i>Progress</div>
+                <div class="nav-tab" data-target="bookmarks" onclick="goToNav(this)"><i class="fa-regular fa-bookmark"></i>Bookmarks</div>
+                <div class="nav-tab active" data-target="profile" onclick="goToNav(this)"><i class="fa-regular fa-user"></i>Profile</div>
+            </footer>
+        </div>
+
+        <!-- SCREEN 2: PILLAR LEVEL VIEW -->
+        <div class="app-screen" id="screen-pillar">
+            <header>
+                <div class="header-left"><i class="fa-solid fa-arrow-left" onclick="showScreen('home')"></i><span id="pillar-title">Pillar Title</span></div>
+                <div class="header-right"><i class="fa-regular fa-bookmark"></i></div>
+            </header>
+            <main class="main-content">
+                <img id="pillar-banner" src="" alt="Banner" class="pillar-hero-img">
+                <div class="category-intro-box"><h5 id="pillar-intro-title"></h5><p id="pillar-intro-desc"></p></div>
+                <h4 class="section-title">Explore Sub Categories</h4>
+                <div class="subcategories-list" id="subcategories-container"></div>
+            </main>
+        </div>
+
+        <!-- SCREEN 3: ARTICLE LIST ENGINE -->
+        <div class="app-screen" id="screen-subheading">
+            <header>
+                <div class="header-left"><i class="fa-solid fa-arrow-left" onclick="goBackToPillar()"></i><span id="subheading-title">Sub Heading</span></div>
+                <div class="header-right"><i class="fa-solid fa-shield-halved" style="color: var(--brand-light-green);"></i></div>
+            </header>
+            <main class="main-content">
+                <div class="description-box">
+                    <div class="desc-icon-wrapper"><i id="subheading-desc-icon" class="fa-solid fa-book"></i></div>
+                    <p id="subheading-desc-text"></p>
+                </div>
+                <h4 class="section-title">Articles in this Category</h4>
+                <div class="articles-list" id="articles-container"></div>
+            </main>
+        </div>
+
+        <!-- SCREEN 4: PREMIUM VERBATIM ARTICLE BLOG VIEW (image_27295b.jpg Layout Architecture) -->
+        <div class="app-screen" id="screen-article">
+            <header>
+                <div class="header-left"><i class="fa-solid fa-arrow-left" onclick="goBackToSubheading()"></i><span id="header-article-truncate">Article Title</span></div>
+                <div class="header-right">
+                    <i class="fa-regular fa-heart" id="header-like-icon" onclick="toggleLike()" title="Like"></i>
+                    <i class="fa-regular fa-comment" onclick="toggleComments()" title="Comments"></i>
+                    <i class="fa-solid fa-share-nodes" onclick="shareArticle()" title="Share"></i>
+                </div>
+            </header>
+            <main class="main-content">
+                <div class="breadcrumb-trail">
+                    <i class="fa-solid fa-house" onclick="showScreen('home')" style="cursor:pointer;"></i> <i class="fa-solid fa-chevron-right"></i> <span id="bread-pillar" onclick="openPillar(activePillarKey)" style="cursor:pointer;">Pillar</span> <i class="fa-solid fa-chevron-right"></i> <span class="active-node" id="bread-sub" onclick="goBackToSubheading()" style="cursor:pointer;">Subcategory</span>
+                </div>
+
+                <div class="article-hero-wrap">
+                    <img id="art-img" src="" alt="Hero" class="article-main-banner" ondblclick="openDetailArticle()" onerror="this.onerror=null;this.src=FALLBACK_IMG;">
+                    <div class="badge-floating-cat" id="art-floating-pill"><i class="fa-solid fa-paw"></i> Category</div>
+                    <button class="btn-floating-bookmark" onclick="toggleBookmark(this)"><i class="fa-regular fa-bookmark"></i></button>
+                    <div class="fact-hint"><i class="fa-solid fa-hand-pointer"></i> Double-tap for the full in-depth guide</div>
+                </div>
+
+                <h1 class="article-h1" id="art-title">Title text</h1>
+                <p class="article-deck-desc" id="art-deck">A contextualized structured layout guide built purposefully to optimize safety loops and help pet parents excel systematically.</p>
+
+                <div class="article-meta-row">
+                    <span id="art-meta-read"><i class="fa-regular fa-clock"></i> 15 min read</span>
+                    <span><i class="fa-regular fa-eye"></i> 12.4K views</span>
+                    <span><i class="fa-regular fa-calendar"></i> May 12, 2024</span>
+                </div>
+
+                <div class="tag-reviewed"><i class="fa-solid fa-circle-check"></i> Vet Reviewed</div>
+
+                <div class="author-card-panel">
+                    <div class="author-info-left">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=100" alt="Dr. Priya" class="author-dp">
+                        <div class="author-name-title">
+                            <h6>Dr. Priya Shah <i class="fa-solid fa-circle-check" style="color: #16A34A; font-size: 0.7rem;"></i></h6>
+                            <p>Veterinary Consultant</p>
+                        </div>
+                    </div>
+                    <button class="btn-author-follow">Follow</button>
+                </div>
+
+                <div class="engagement-analytics-bar">
+                    <div class="eng-stat-block" id="like-block" onclick="toggleLike()"><i class="fa-regular fa-heart"></i><span id="like-count">2.1K</span><label>Likes</label></div>
+                    <div class="eng-stat-block" onclick="toggleComments()"><i class="fa-regular fa-comment"></i><span id="comment-count">324</span><label>Comments</label></div>
+                    <div class="eng-stat-block" onclick="shareArticle()"><i class="fa-solid fa-share-nodes"></i><span>180</span><label>Shares</label></div>
+                    <div class="eng-stat-block"><i class="fa-regular fa-eye"></i><span>12.4K</span><label>Views</label></div>
+                </div>
+                <div class="toast-msg" id="toast-msg"></div>
+
+                <div class="syllabus-checklist-box">
+                    <h6>In this article, you'll learn:</h6>
+                    <ul class="checklist-grid-ul" id="art-checklist">
+                        <li><i class="fa-solid fa-circle-check"></i> Foundational steps and safety parameters</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Professional guidelines and execution techniques</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Practical schedules and timeline maps</li>
+                    </ul>
+                </div>
+
+                <div class="article-tab-menu">
+                    <div class="tab-menu-item active" data-panel="content" onclick="switchTab(this)">Article Content</div>
+                    <div class="tab-menu-item" data-panel="takeaways" onclick="switchTab(this)">Key Takeaways</div>
+                    <div class="tab-menu-item" data-panel="tips" onclick="switchTab(this)">Expert Tips</div>
+                    <div class="tab-menu-item" data-panel="faq" onclick="switchTab(this)">FAQ</div>
+                </div>
+
+                <div class="tab-panel active" id="panel-content">
+                    <div class="prose-body-content" id="art-prose">
+                        <h3>Getting Started</h3>
+                        <p>Proper strategic application safeguards your dog's health and ensures behavioral milestones remain entirely reliable across changing growth environments. Whether you're a first-time pet parent or have raised several dogs before, having a clear, structured approach makes all the difference between guesswork and genuine confidence.</p>
+                        <h3>Why This Matters</h3>
+                        <p>Small, consistent actions compound over time. Skipping steps or rushing through the basics often shows up later as avoidable health issues, behavioral setbacks, or missed early warning signs. Building the right habits now sets your dog up for a longer, healthier, and happier life.</p>
+                        <h3>Step-by-Step Approach</h3>
+                        <p>Start by assessing where your dog currently stands, then introduce changes gradually rather than all at once. Dogs respond best to predictable routines, so keep timing, tone, and reinforcement consistent every day. Track progress weekly and adjust based on how your dog is actually responding, not just what a general guide suggests.</p>
+                        <h3>Common Mistakes to Avoid</h3>
+                        <p>Many pet parents either move too fast, expecting overnight results, or under-communicate with their vet about what's normal versus concerning. Avoid comparing your dog's pace to others; breed, age, and temperament all shape the right timeline.</p>
+                        <h3>When to Involve Your Vet</h3>
+                        <p>Use this guide as a strong starting point, but treat your veterinarian as the final word whenever something feels unusual. Routine guidance works well for the majority of cases, but individual health conditions can change what's actually right for your dog.</p>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="panel-takeaways">
+                    <div class="takeaways-progress">
+                        <div class="takeaways-progress-bar"><div class="takeaways-progress-fill" id="takeaways-fill"></div></div>
+                        <span class="takeaways-progress-label" id="takeaways-label">0/5 done</span>
+                    </div>
+                    <div id="takeaways-list"></div>
+                </div>
+
+                <div class="tab-panel" id="panel-tips">
+                    <div class="expert-tips-grid" id="expert-tips-grid"></div>
+                </div>
+
+                <div class="tab-panel" id="panel-faq">
+                    <div id="faq-list"></div>
+                </div>
+
+                <div class="related-articles-section">
+                    <div class="related-header">
+                        <h6><i class="fa-solid fa-layer-group"></i> Related Articles</h6>
+                        <span>You might also like</span>
+                    </div>
+                    <div class="related-articles-grid" id="related-articles-container"></div>
+                </div>
+
+                <div class="comments-section" id="comments-section">
+                    <h6>Comments</h6>
+                    <div id="comments-list"></div>
+                    <div class="comment-input-row">
+                        <input type="text" id="comment-input" placeholder="Add a comment..." onkeypress="if(event.key==='Enter') postComment()">
+                        <button class="comment-post-btn" onclick="postComment()"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN 5: FULL DETAILED EXPLANATION (opened via double-tap on the hero image) -->
+        <div class="app-screen" id="screen-detail">
+            <header>
+                <div class="header-left"><i class="fa-solid fa-arrow-left" onclick="closeDetailArticle()"></i><span id="detail-header-title">In-Depth Guide</span></div>
+                <div class="header-right"><i class="fa-solid fa-share-nodes" onclick="shareArticle()" title="Share"></i></div>
+            </header>
+            <main class="main-content">
+                <img id="detail-hero-img" src="" alt="Hero" class="article-main-banner" style="margin-bottom:14px;" onerror="this.onerror=null;this.src=FALLBACK_IMG;">
+                <div class="detail-mode-badge"><i class="fa-solid fa-book-open-reader"></i> Full In-Depth Explanation</div>
+                <h1 class="article-h1" id="detail-title">Title text</h1>
+
+                <div class="detail-keyfacts-box">
+                    <span class="fact-label"><i class="fa-solid fa-bolt"></i> Key Facts</span>
+                    <ul id="detail-keyfacts-list"></ul>
+                </div>
+
+                <div class="prose-body-content" id="detail-body"></div>
+
+                <button class="detail-return-btn" onclick="closeDetailArticle()"><i class="fa-solid fa-arrow-left"></i> Back to Article</button>
+            </main>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
